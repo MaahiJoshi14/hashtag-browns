@@ -1,0 +1,204 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-clay: var(--clay);
+  --color-burnt: var(--burnt);
+  --color-espresso: var(--espresso);
+  --color-bean: var(--bean);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Beige Coffee — warm cream + burnt orange + deep espresso */
+  --background: oklch(0.955 0.022 80);
+  --foreground: oklch(0.16 0.02 40);
+
+  --cream: oklch(0.97 0.022 85);
+  --sand:  oklch(0.9 0.035 75);
+  --clay:  oklch(0.72 0.12 55);          /* warmer terracotta */
+  --burnt: oklch(0.62 0.17 45);          /* burnt orange accent */
+  --espresso: oklch(0.24 0.035 40);
+  --bean: oklch(0.14 0.02 35);
+
+  --card: oklch(0.985 0.015 85);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.985 0.015 85);
+  --popover-foreground: var(--foreground);
+
+  --primary: oklch(0.62 0.17 45);        /* burnt orange */
+  --primary-foreground: oklch(0.97 0.022 85);
+  --secondary: oklch(0.9 0.035 75);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.9 0.035 75);
+  --muted-foreground: oklch(0.42 0.025 50);
+  --accent: oklch(0.72 0.12 55);
+  --accent-foreground: oklch(0.14 0.02 35);
+
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.84 0.03 70);
+  --input: oklch(0.84 0.03 70);
+  --ring: oklch(0.62 0.17 45);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Inter Tight", "Inter", system-ui, sans-serif;
+
+  --shadow-soft: 0 30px 60px -30px color-mix(in oklab, var(--bean) 40%, transparent);
+  --shadow-glow: 0 20px 80px -20px color-mix(in oklab, var(--burnt) 50%, transparent);
+  --gradient-warm: linear-gradient(135deg, oklch(0.97 0.022 85), oklch(0.84 0.08 60));
+  --gradient-burnt: linear-gradient(135deg, oklch(0.72 0.15 50), oklch(0.5 0.18 35));
+  --gradient-deep: linear-gradient(180deg, var(--espresso), var(--bean));
+}
+
+.dark {
+  --background: oklch(0.18 0.02 40);
+  --foreground: oklch(0.95 0.018 85);
+  --card: oklch(0.22 0.025 45);
+  --card-foreground: oklch(0.95 0.018 85);
+  --popover: oklch(0.22 0.025 45);
+  --popover-foreground: oklch(0.95 0.018 85);
+  --primary: oklch(0.85 0.05 75);
+  --primary-foreground: oklch(0.18 0.02 40);
+  --secondary: oklch(0.28 0.04 45);
+  --secondary-foreground: oklch(0.95 0.018 85);
+  --muted: oklch(0.28 0.04 45);
+  --muted-foreground: oklch(0.7 0.03 70);
+  --accent: oklch(0.78 0.06 60);
+  --accent-foreground: oklch(0.18 0.02 40);
+  --border: oklch(0.32 0.03 45);
+  --input: oklch(0.32 0.03 45);
+  --ring: oklch(0.78 0.06 60);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (min-width: 768px) {
+    body { cursor: none; }
+    body a, body button, body [role="button"] { cursor: none; }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom utilities */
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@keyframes steam {
+  0% { transform: translateY(0) scaleX(1); opacity: 0.7; }
+  100% { transform: translateY(-80px) scaleX(1.6); opacity: 0; }
+}
+
+@keyframes drip-fall {
+  0% { transform: translate3d(-50%, -8%, 0) scaleY(0.55); opacity: 0; }
+  10% { opacity: 0.95; }
+  76% { opacity: 0.9; }
+  100% { transform: translate3d(-50%, 58vh, 0) scaleY(1.22); opacity: 0; }
+}
+
+@keyframes drip-mist {
+  0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  20% { opacity: 0.65; }
+  100% { transform: translate3d(34px, -42px, 0) scale(1.8); opacity: 0; }
+}
+
+.float-slow { animation: float 7s ease-in-out infinite; }
+.steam { animation: steam 4s ease-out infinite; }
+.drip-drop {
+  animation: drip-fall 2.7s cubic-bezier(0.22, 0.72, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+.drip-mist {
+  animation: drip-mist 3.4s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.menu-scroll::-webkit-scrollbar { width: 4px; }
+.menu-scroll::-webkit-scrollbar-track { background: transparent; }
+.menu-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--burnt) 50%, transparent);
+  border-radius: 999px;
+}
+
+/* Noise/grain overlay */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+}
